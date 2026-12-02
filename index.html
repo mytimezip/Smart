@@ -177,6 +177,7 @@
   .cat.etc{background:#EEF0F6;color:#5B6479}
   .duptag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:#F2F7EF;color:#54764A}
   .duptag.warn{background:#FDF4E3;color:#96702C}
+  .pat{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:#EEF3FA;color:#4C6484;letter-spacing:-.02em}
   .topic h3{font-size:15px;line-height:1.42;margin:10px 0 9px;letter-spacing:-.03em;font-weight:850}
   .line{font-size:12.6px;line-height:1.66;color:#6E5745;margin:0 0 7px;font-weight:500}
   .line b{color:#8A5B34;font-weight:850;margin-right:4px}
@@ -376,17 +377,17 @@
             <div class="stats">
               <div class="stat"><span class="num">1</span><span class="lbl">진행 중<br>작업</span></div>
               <div class="stat"><span class="num">1</span><span class="lbl">원고 대기<br>(사진)</span></div>
-              <div class="stat"><span class="num">10</span><span class="lbl">새 소재<br>(검증 완료)</span></div>
+              <div class="stat"><span class="num">10</span><span class="lbl">홈판용 소재<br>(공식 URL 확인)</span></div>
             </div>
             <div class="todo">
-              <b>다음 차례</b> · 소재방에서 작업 ID 하나를 골라 제목방으로 넘겨 주세요. 원고 1편은 사진만 만들면 <b>발행 대기</b>예요.
+              <b>다음 차례</b> · 새로 뽑은 <b>홈판 1면용 소재 10건(B01~B10)</b> 중 하나를 골라 제목방으로 넘겨 주세요. 원고 1편은 사진만 만들면 <b>발행 대기</b>예요.
             </div>
           </div>
 
           <div class="card">
             <div class="card-head"><h2>방별 담당</h2></div>
             <ul class="rulelist">
-              <li><span class="b">💡 소재방</span><span>건강 5 + 심리 5, 공식 출처와 중복 검토까지 끝낸 소재 10건.</span></li>
+              <li><span class="b">💡 소재방</span><span>홈판 1면용 건강 5 + 심리 5. 199건 중복 검토·공식 URL 직접 확인 완료.</span></li>
               <li><span class="b">✍️ 제목방</span><span>홈피드 후킹 80% 기준, 빠른 비교 10개부터.</span></li>
               <li><span class="b">📄 본문방</span><span>확정 제목·검증 근거로만 1,200~1,500자 원고.</span></li>
               <li><span class="b">🖼️ 사진방</span><span>1:1 대표 1장 + 실사 본문 2장, 검수 원고 범위 안에서.</span></li>
@@ -400,7 +401,7 @@
     <section class="panel" id="panel-topics" role="tabpanel" aria-labelledby="tab-topics">
       <div class="sec-head">
         <h2>💡 소재방</h2>
-        <p>2026-12-02 · 건강 5 + 심리 5 · 공식 출처 확인 완료</p>
+        <p>2026-12-02 · 홈판 1면용 B배치 · 건강 5 + 심리 5</p>
       </div>
 
       <div class="chips" role="group" aria-label="카테고리 필터">
@@ -410,6 +411,7 @@
       </div>
 
       <p class="note-line">카드의 <b>프롬프트 복사를</b> 누르면 채팅에 바로 붙여넣을 수 있어요. ①장면 ②질문 ③근거 ④중복 검토는 소재 조사 기록 그대로예요.</p>
+      <div class="empty" style="text-align:left;padding:13px 14px;margin:0 0 12px"><p style="margin:0;font-size:12.4px;line-height:1.65"><b>소재 전면 교체 완료</b> · 정보 전달 위주의 이전 10건은 폐기하고, 홈판 5패턴(<b>①믿었던 습관의 배신 ②나이 탓 착각 ③상식 뒤집기 ④공식 수치 ⑤관계의 억울함</b>)에 맞춰 새로 뽑았어요. 10건 모두 공식 URL을 직접 열어 확인했고, 발행 199건과 겹치지 않아요.</p></div>
 
       <div class="topics" id="topic-list"></div>
 
@@ -431,8 +433,8 @@
 
       <div class="card">
         <div class="card-head"><h2>진행 순서</h2></div>
-        <div class="step"><span class="no">1</span><p>소재방에서 작업 ID를 정해요. <b>SD-20261202-01 ~ 10</b> 중 하나.</p></div>
-        <div class="step"><span class="no">2</span><p>카드의 <b>프롬프트 복사를</b> 눌러 채팅에 붙여넣어요. 예: <b>SD-20261202-01 제목방 진행해줘</b></p></div>
+        <div class="step"><span class="no">1</span><p>소재방에서 작업 ID를 정해요. <b>SD-20261202-B01 ~ B10</b> 중 하나.</p></div>
+        <div class="step"><span class="no">2</span><p>카드의 <b>프롬프트 복사를</b> 눌러 채팅에 붙여넣어요. 예: <b>SD-20261202-B01 제목방 진행해줘</b></p></div>
         <div class="step"><span class="no">3</span><p>먼저 <b>빠른 비교 제목 10개</b>를 받아요. 방향을 잡는 단계예요.</p></div>
         <div class="step"><span class="no">4</span><p>마음에 드는 방향을 말하면 <b>정식 생성 95개</b>(키워드형 45 + 완성형 50)로 넓혀요.</p></div>
       </div>
@@ -567,7 +569,7 @@
 
   <footer class="app-foot">
     스마트똑띠 비서실 · 2026-12-02 · 똑띠한 건강노트(smartddok)<br>
-    소재 10건 · 원고 1편 · 네이버 자동 발행 안 함
+    홈판 소재 10건(B01~B10) · 원고 1편 · 네이버 자동 발행 안 함
   </footer>
 </div>
 
@@ -578,128 +580,261 @@
   "use strict";
 
   var TOPICS = [
-    {
-      id:"SD-20261202-01", cat:"health", catLabel:"건강 · 질병",
-      name:"겨울철 빙판길과 집 안 욕실에서 넘어지는 낙상",
-      scene:"아침에 얼어붙은 아파트 입구 계단을 내려가다 발이 미끄러지고, 밤에 화장실에 가다 욕실 바닥 물기에 발을 헛디딘다. 넘어질 때 손을 짚지 못하고 엉덩방아를 찧는다.",
-      question:"빙판길에서는 어떻게 걸어야 하나, 집 안에서 무엇부터 고쳐야 하나, 넘어졌을 때 바로 일어나도 되나, 병원에 가야 하는 기준은 무엇인가.",
-      sources:[
-        {t:"질병관리청 · 이달의 건강정보(겨울 낙상)", u:"https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=214"},
-        {t:"국가건강정보포털 · 낙상", u:"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1743"},
-        {t:"한파대비 건강수칙", u:"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=2048"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"근력 운동 글(10-26 · 10-13)과 인접",
-      angle:"빙판길 걷기 + 욕실·계단·현관 점검 / 넘어진 직후 대처와 119 기준"
-    },
-    {
-      id:"SD-20261202-02", cat:"health", catLabel:"건강 · 최신 이슈",
-      name:"12월 1일 시작된 한랭질환 감시, 65세 이상 저체온증",
-      scene:"기온이 뚝 떨어진 아침, 난방비를 아끼려 실내 온도를 낮춰 두고 지내는 부모님이 자꾸 졸리고 말수가 줄어든다. 정작 본인은 “춥지 않다”고 한다.",
-      question:"저체온증은 어떤 신호로 시작되나, 65세 이상이 왜 더 위험한가, 실내 온도와 습도는 얼마로 두어야 하나, 한파에 술·카페인은 왜 피해야 하나.",
-      sources:[
-        {t:"질병관리청 보도자료(2026-12-01)", u:"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791686"},
-        {t:"한파대비 건강수칙", u:"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=2048"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"최근 220건에 한파·저체온 글 없음",
-      angle:"“춥지 않다는데 자꾸 졸려요” 저체온증 신호 / 실내 18~20℃·습도 40~50%"
-    },
-    {
-      id:"SD-20261202-03", cat:"health", catLabel:"건강 · 최신 이슈",
-      name:"보일러 켜는 계절, 일산화탄소 중독",
-      scene:"겨울 들어 처음 보일러를 켠 날, 온수는 잘 나오는데 가족이 자꾸 두통과 어지럼을 호소한다. 배기통이 빠졌거나 막힌 것은 아닌지 본 적이 없다.",
-      question:"일산화탄소 중독은 어떤 증상으로 시작되나, 보일러를 켜기 전 무엇을 점검해야 하나, 경보기는 꼭 필요한가, 의심되면 무엇을 먼저 해야 하나.",
-      sources:[
-        {t:"행정안전부 보도자료(2026-10-30)", u:"https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=130608"},
-        {t:"서울대학교병원 · 일산화탄소 중독", u:"https://www.snuh.org/health/nMedInfo/nView.do?medid=AA000722"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"전기장판 저온화상(12-02)과 각도 다름",
-      angle:"보일러 첫 가동 전 3분 점검(배기통·배관·환기구) / 두통·어지럼 초기 신호"
-    },
-    {
-      id:"SD-20261202-04", cat:"health", catLabel:"건강 · 질병(뇌혈관)",
-      name:"겨울 아침 한쪽 팔 힘 빠짐, 뇌졸중 골든타임",
-      scene:"아침에 일어나 컵을 들다가 한쪽 손에 힘이 빠져 컵을 놓친다. 말이 어눌해졌다가 10분쯤 지나 괜찮아져서 “피곤해서 그런가 보다” 하고 넘긴다.",
-      question:"어떤 증상이 나타나면 바로 119인가, 잠깐 좋아져도 병원에 가야 하나, 치료 골든타임은 얼마인가, 뇌졸중인지 어떻게 구별하나.",
-      sources:[
-        {t:"국가건강정보포털 · 뇌졸중", u:"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5495"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"심근경색 글(10-21)과 각도 다름",
-      angle:"“10분 만에 나았는데도 119인 이유” 일과성 허혈 발작 / 겨울 아침 5가지 체크"
-    },
-    {
-      id:"SD-20261202-05", cat:"health", catLabel:"건강 · 식습관",
-      name:"겨울 굴, 85℃ 1분 익히는 기준",
-      scene:"겨울에 굴국을 끓이며 뽀얗게 끓어오르면 다 익었다고 생각한다. 장보러 가서 굴 포장에 ‘가열조리용’이라고 적힌 것을 보고도 그냥 생으로 먹는다.",
-      question:"굴은 얼마나 익혀야 안전한가, ‘가열조리용’ 표시는 무슨 뜻인가, 끓는 물에 넣으면 중심까지 85℃가 되나, 노로바이러스는 왜 겨울에 늘어나나.",
-      sources:[
-        {t:"식약처 보도자료(2026-11-20)", u:"https://www.mfds.go.kr/brd/m_99/view.do?seq=50513"},
-        {t:"정책브리핑 · 겨울철 굴 안전하게 먹는 법", u:"https://www.korea.kr/news/policyNewsView.do?newsId=148939513"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"굴 영양 글(11-07 · 11-04)과 각도 다름",
-      angle:"“팔팔 끓으면 다 익은 걸까?” 중심온도와 끓는점 차이 / ‘가열조리용’ 확인법"
-    },
-    {
-      id:"SD-20261202-06", cat:"mind", catLabel:"심리 · 관계 패턴",
-      name:"화를 못 내고 참다가 몸이 아픈 사람(화병·감정 억제)",
-      scene:"시댁이나 직장에서 서운한 말을 듣고도 웃으며 넘긴다. 집에 돌아오면 가슴이 답답하고 얼굴에 열이 오르며 소화가 안 된다. 병원 검사에서는 “큰 이상 없다”는 말을 듣는다.",
-      question:"참는 것이 왜 몸의 증상으로 나타나나, 화를 내지 않고도 내 감정을 전달하는 방법은 무엇인가, 병원에 가야 하는 신호는 언제인가.",
-      sources:[
-        {t:"국가정신건강정보포털 · 신체증상장애", u:"https://www.mentalhealth.go.kr/portal/disease/diseaseDetail.do?dissId=8"},
-        {t:"국가정신건강정보포털 · 여성우울증", u:"https://www.mentalhealth.go.kr/portal/disease/diseaseDetail.do?dissId=66"},
-        {t:"서울아산병원 · 감정 다스리기", u:"https://www.amc.seoul.co.kr/asan/depts/mind/K/bbsDetail.do?contentId=254263&menuId=4548"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"‘참는 상황’ 글(09-25)과 인접",
-      angle:"“검사는 이상 없다는데 가슴이 답답해요” 화병의 신체 신호 / I-메시지 연습"
-    },
-    {
-      id:"SD-20261202-07", cat:"mind", catLabel:"심리 · 관계 패턴",
-      name:"모임 끝나고 혼자 후회하는 말",
-      scene:"회식이나 친척 모임에서 별말 하지 않았는데, 집에 돌아와 “내가 왜 그 말을 했지”, “다들 나를 이상하게 봤겠지” 하고 한 시간 넘게 되짚는다. 다음 모임은 핑계를 대고 빠지고 싶다.",
-      question:"왜 모임 뒤에 혼자 후회하는 일이 반복되나, 부정적 평가에 대한 두려움은 어떻게 다루나, 다음 모임에서 작게 연습할 수 있는 것은 무엇인가.",
-      sources:[
-        {t:"국가정신건강정보포털 · 사회 불안장애", u:"https://www.mentalhealth.go.kr/portal/disease/diseaseDetail.do?dissId=68"},
-        {t:"국가건강정보포털 · 사회 불안장애", u:"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6041"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"말하기 태도(10-06)·막말(10-04)과 다름",
-      angle:"모임 후 반추가 반복되는 이유 / 다음 모임 전 3분 이완·생각 바꾸기"
-    },
-    {
-      id:"SD-20261202-08", cat:"mind", catLabel:"심리 · 연애심리",
-      name:"재혼 후 ‘내 자식·네 자식’ 경계가 흐릴 때",
-      scene:"재혼한 배우자의 자녀가 명절에 찾아오면 생활비·호칭·간섭 문제로 서운한 일이 생긴다. “내 자식은 이렇게 안 하는데”라는 말이 목까지 올라오지만 참는다.",
-      question:"재혼 가정에서 역할과 경계가 흐릴 때 왜 갈등이 반복되나, 배우자와 무엇을 먼저 정해야 하나, 자녀 문제로 부부 사이가 나빠지지 않으려면 어떻게 말해야 하나.",
-      sources:[
-        {t:"국가데이터처 · 2025년 혼인·이혼통계", u:"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156749798"},
-        {t:"KCI · 재혼부부 의사소통과 결혼만족도(2026)", u:"https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003307869"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"부부 갈등 글 다수와 각도 다름",
-      angle:"“내 자식은 안 그러는데” 경계가 흐려질 때 / 배우자와 정할 3가지(생활비·명절·호칭)"
-    },
-    {
-      id:"SD-20261202-09", cat:"mind", catLabel:"심리 · 가족",
-      name:"부모 간병을 혼자 떠안았을 때 형제 사이",
-      scene:"부모님 병원 동행과 간병은 늘 집에서 가까운 자녀가 맡는다. 멀리 사는 형제는 병원비를 보내지만, “돈은 보냈잖아”와 “몸으로는 내가 다 했어”라는 말이 명절 식탁에서 터진다.",
-      question:"왜 부모 간병에서 형제 갈등이 생기나, 돌봄 분담을 어떻게 말로 꺼내나, ‘돈’과 ‘시간’을 어떻게 함께 계산할 수 있나.",
-      sources:[
-        {t:"보건복지부 · 2023년 노인실태조사", u:"https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1483352&mid=a10503010100"},
-        {t:"보건복지부 · 2023년 치매역학조사 및 실태조사", u:"https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1484959&mid=a10503000000"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"나르시시스트 부모(11-19)·효도(10-02)와 다름",
-      angle:"“돈은 보냈잖아” vs “몸으로는 내가 다 했어” / 부모님이 건강할 때 정할 3가지"
-    },
-    {
-      id:"SD-20261202-10", cat:"mind", catLabel:"심리 · 직장",
-      name:"50대 직장인의 조용한 소진",
-      scene:"회의에서 후배들이 먼저 말하고, 자신은 “그렇게 하죠”로 끝낸다. 퇴근해도 일이 머리에서 떠나지 않고, 주말에는 아무것도 하기 싫다. 그런데 “이 나이에 어디 가겠어”라며 그냥 버틴다.",
-      question:"50대 직장인의 직무스트레스는 왜 높아지나, 소진의 신호는 무엇인가, 회사를 그만두지 않고도 회복할 수 있는 방법은 있나.",
-      sources:[
-        {t:"KCI · 제조업 근로자 연령별 직무스트레스·소진(2025)", u:"https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003223137"},
-        {t:"국가정신건강정보포털 · 스트레스", u:"https://www.mentalhealth.go.kr/portal/disease/diseaseDetail.do?dissId=30"}
-      ],
-      dup:"중복 없음", dupWarn:false, dupNote:"은퇴 후 글(09-22)과 인접",
-      angle:"“이 나이에 어디 가” 하며 버티는 50대의 소진 / 그만두지 않고 빠져나오는 루틴 3가지"
-    }
-  ];
+  {
+    "id": "SD-20261202-B01",
+    "cat": "health",
+    "catLabel": "건강 · 식습관",
+    "pattern": "① 믿었던 습관의 배신",
+    "name": "아침 자몽주스와 혈압약·고지혈증약",
+    "scene": "아침에 혈압약을 삼키고 몸에 좋다며 자몽주스 한 잔을 따라 마신다. 60세 이상 고혈압 유병률 48%라는 말을 어디서 들었는지, 옆집 사람도 같은 약을 먹는다. 어느 날부터 얼굴이 화끈거리고 다리가 부어 온다.",
+    "question": "자몽주스가 왜 혈압약과 부딪히나, 어떤 약 이름이 해당되나, 몇 시간만 피하면 되나, 자몽 대신 무엇을 마셔도 되나, 스타틴도 피해야 하나.",
+    "sources": [
+      {
+        "t": "식약처 · 고혈압약 복용 전후 피해야 할 음식",
+        "u": "https://www.korea.kr/news/policyNewsView.do?newsId=148901803"
+      },
+      {
+        "t": "식약처 · 약과 음식 상호작용 복약 안내서",
+        "u": "https://www.mfds.go.kr/brd/m_227/view.do?seq=24670"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "11-02 혈압약 습관 글과 인접(복약 습관 · 이 소재는 약-음식 상호작용)",
+    "angle": "“몸에 좋다던 그 한 잔” · 암로디핀 등은 복용 1시간 전~2시간 이내 자몽 금지, 스타틴계도 해당"
+  },
+  {
+    "id": "SD-20261202-B02",
+    "cat": "health",
+    "catLabel": "건강 · 최신 이슈",
+    "pattern": "③ 상식 뒤집기",
+    "name": "술·고기 끊었는데 찾아오는 통풍, 과당음료와 단식",
+    "scene": "송년회에서 맥주 대신 제로콜라, 고기 대신 회와 조개를 집어 먹는다. “이 정도면 통풍 걱정 없지” 하고 잤는데 새벽에 엄지발가락이 터질 듯 아파 깬다. 이불만 스쳐도 아프다.",
+    "question": "술과 고기만 피하면 통풍이 오지 않나, 과당 음료는 왜 문제인가, ‘제로’는 괜찮나, 급하게 다이어트하면 왜 발작이 오나, 물은 얼마나.",
+    "sources": [
+      {
+        "t": "국가건강정보포털 · 통풍",
+        "u": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6732"
+      },
+      {
+        "t": "연합뉴스 위클리 건강(2026-09-04)",
+        "u": "https://www.yna.co.kr/view/AKR20260904110600530"
+      },
+      {
+        "t": "뉴시스(2026-12-02) · 연말 통풍 주의",
+        "u": "https://www.newsis.com/view/NISX20261202_0003891890"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "199건에 통풍·요산 글 없음",
+    "angle": "“술도 고기도 끊었는데 왜?” · 진짜 변수는 인공과당 음료·내장류·급격한 단식"
+  },
+  {
+    "id": "SD-20261202-B03",
+    "cat": "health",
+    "catLabel": "건강 · 질병(근골격)",
+    "pattern": "④ 공식 수치 + ③",
+    "name": "하루 1만 보와 60대 무릎",
+    "scene": "저녁 9시, 손목의 걸음 수가 8,200보. 무릎이 시큰거리는데 만 보를 못 채우면 실패라는 생각에 단지를 한 바퀴 더 돈다. 다음 날 아침 계단을 내려갈 때 무릎이 더 아프다.",
+    "question": "‘1만 보’는 어디서 온 숫자인가, 60대는 몇 보가 적당한가, 무릎이 아픈 사람도 걸어도 되나, 걸음 수와 속도 중 무엇이 중요한가.",
+    "sources": [
+      {
+        "t": "Paluch et al.(2022) Lancet Public Health · 15개 코호트",
+        "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9289978/"
+      },
+      {
+        "t": "아주대병원 건강칼럼 · 만 보가 능사가 아니다",
+        "u": "https://www.ajoumc.or.kr/story/board/articleView010003001.do?no=5817"
+      },
+      {
+        "t": "He et al.(2025) UK Biobank · 목적 걸음과 무릎",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/40216502/"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "10-26 계단·허벅지 근육, 10-13 근력운동과 각도 다름",
+    "angle": "60세 이상은 6,000~8,000보에서 감소가 평탄 · 무릎 관절염 있으면 6,000보 이상 권하지 않음"
+  },
+  {
+    "id": "SD-20261202-B04",
+    "cat": "health",
+    "catLabel": "건강 · 질병(수면·혈관)",
+    "pattern": "② 나이 탓·가벼운 착각",
+    "name": "그냥 코골이인 줄 알았는데, 수면무호흡과 혈압",
+    "scene": "소파에서 TV를 보다 잠든 남편의 코 고는 소리에 아내가 채널을 끈다. 숨이 뚝 멈췄다가 헉 하고 다시 시작한다. “피곤하면 다 그렇지” 하고 넘기는데, 낮에 운전하다 신호 대기에서 깜빡 잠든다.",
+    "question": "단순 코골이와 수면무호흡은 어떻게 다른가, 배우자가 먼저 알아차릴 신호는, 혈압약을 먹는데도 혈압이 안 잡히면, 병원에서는 어떤 검사를 하나.",
+    "sources": [
+      {
+        "t": "국가건강정보포털 · 수면무호흡증",
+        "u": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6308"
+      },
+      {
+        "t": "질병관리청 이달의 건강정보 · 수면무호흡증",
+        "u": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=171"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "11-02 아침 두통·피로 글과 인접(수면 시간 · 이 소재는 코골이→혈압)",
+    "angle": "60세 이상 남성 60%·여성 40% 습관적 코골이 · 수면무호흡 환자 약 50%가 고혈압 동반"
+  },
+  {
+    "id": "SD-20261202-B05",
+    "cat": "health",
+    "catLabel": "건강 · 질병(눈)",
+    "pattern": "② 가벼운 착각",
+    "name": "눈앞에 떠다니는 벌레, 비문증과 망막박리 신호",
+    "scene": "맑은 하늘을 올려다보면 검은 실오라기 같은 것이 떠다니고, 흰 벽을 보면 작은 점이 따라온다. 눈을 비벼도 사라지지 않는다. “나이 들면 다 그렇다더라” 하고 넘기는데 며칠 뒤 눈 한쪽에서 번쩍하는 빛이 보인다.",
+    "question": "눈앞의 벌레 같은 것은 무엇인가, 그냥 노화인가 병인가, 바로 안과에 가야 하는 신호는, 검사는 어떻게 하나.",
+    "sources": [
+      {
+        "t": "국가건강정보포털 · 비문증(날파리증)",
+        "u": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5223"
+      },
+      {
+        "t": "국가건강정보포털 · 망막박리",
+        "u": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6319"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "10-11 눈건강 습관과 각도 다름 · 후보 ‘안구건조증’과 증상 다름",
+    "angle": "50세 이후 흔한 생리적 비문증 · 개수 급증·광시증·커튼처럼 가림·시력저하는 즉시 안과"
+  },
+  {
+    "id": "SD-20261202-B06",
+    "cat": "mind",
+    "catLabel": "심리 · 관계 패턴",
+    "pattern": "⑤ 관계의 억울함",
+    "name": "다 퍼주고도 욕먹는 사람의 자기침묵",
+    "scene": "모임에서 장보고 요리하고 마지막에 설거지까지 한다. “됐어, 내가 할게”가 입에 붙어 있다. 집에 돌아와 “내가 왜 다 했지” 하고 후회하지만 다음 모임에서 또 같은 자리에 선다. 서운한 말은 한 번도 못 했다.",
+    "question": "왜 다 해주는데 서운함만 남나, 참는 것이 왜 관계를 망치나, 좋은 사람이 되려는 마음이 어떻게 분노를 쌓나, 거절하는 첫 문장은.",
+    "sources": [
+      {
+        "t": "최일림 · 중년여성의 분노표현 유형과 정신건강(1,442명)",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001369895"
+      },
+      {
+        "t": "김소정·이승연 · 자기침묵이 분노억압을 매개",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001872929"
+      },
+      {
+        "t": "국가정신건강정보포털 · 신체증상장애",
+        "u": "https://www.mentalhealth.go.kr/portal/disease/diseaseDetail.do?dissId=8"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "10-01 착한 며느리 · 10-06 만만한 사람과 인접(역할·말투 · 이 소재는 심리 기제)",
+    "angle": "“다 해줬는데 왜 나만 서운할까?” · ‘참으면서 화내는’ 유형이 증상 점수 최고"
+  },
+  {
+    "id": "SD-20261202-B07",
+    "cat": "mind",
+    "catLabel": "심리 · 가족",
+    "pattern": "⑤ 관계의 억울함",
+    "name": "손주 봐주고도 “고맙다” 한마디 못 들을 때",
+    "scene": "새벽 6시 반에 일어나 손주 등원을 준비하고 하원 후 간식과 목욕까지 챙긴다. 저녁에 자녀가 아이만 데려가며 “다음 주에도 부탁해요” 한마디를 남긴다. 문이 닫히고 나서 “나는 왜 이 집 가사 도우미 같지” 싶다.",
+    "question": "왜 아이는 예쁜데 서운함이 쌓이나, 어디까지가 도움이고 어디부터 부담인가, “힘들다”를 자식에게 어떻게 말하나, 내 시간은.",
+    "sources": [
+      {
+        "t": "조혜진·윤민석(2023) · 손자녀 양육 조모 양육스트레스",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002928426"
+      },
+      {
+        "t": "정미라 외 · 조모 171명 돌봄보상감",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001989438"
+      },
+      {
+        "t": "보건복지부 · 2023년 노인실태조사",
+        "u": "https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1483359&mid=a10411010200&nPage=1&tag="
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "09-23 자식 놓아주기 · 10-02 효도와 각도 다름",
+    "angle": "손자녀 돌본 노인 주 4.1일·하루 3.9시간 · 정서적 지지가 돌봄보람을 좌우"
+  },
+  {
+    "id": "SD-20261202-B08",
+    "cat": "mind",
+    "catLabel": "심리 · 부부",
+    "pattern": "⑤ 관계의 억울함",
+    "name": "정년퇴직 후 집에만 있는 남편과 하루 종일",
+    "scene": "정년퇴직 3개월. 아내가 신발을 신는데 남편이 “점심 뭐 해 먹지?” 하고 묻는다. 하루 종일 집에 있는 남편이 부엌에 서성이고 리모컨은 늘 같은 자리에 있다. “내 집인데 손님이 산다”는 말이 목까지 올라오지만 삼킨다.",
+    "question": "왜 은퇴 후 부부가 더 부딪히나, 남편은 무엇이 힘든가, 아내는 어떻게 말을 꺼내야 하나, 집 안 역할과 하루 리듬을 어떻게 나누나.",
+    "sources": [
+      {
+        "t": "정지원·권수영(2025) · 은퇴 부부 관계 변화 질적 연구",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003267306"
+      },
+      {
+        "t": "김수진·고선강 · 은퇴 부부 367명 공유활동",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002349883"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "09-22 은퇴 준비 · 09-29 졸혼과 각도 다름",
+    "angle": "“내 집인데 왜 내가 손님 같을까?” · 역할·기대 재조정, 부부 공유활동이 관계와 우울에 영향"
+  },
+  {
+    "id": "SD-20261202-B09",
+    "cat": "mind",
+    "catLabel": "심리 · 직장",
+    "pattern": "⑤ 관계의 억울함",
+    "name": "후배가 내 상사가 된 자리",
+    "scene": "20년 다닌 회사 회의에서 서른셋 팀장이 “이건 제가 정리할게요” 하며 내가 만든 자료를 옆으로 치운다. 예전에 내가 가르치던 후배가 이제 내 인사평가를 매긴다. 말투는 정중한데 자꾸 방식을 바꾸라고 한다.",
+    "question": "왜 후배 상사와 자꾸 부딪히나, 세대 차이는 어디서 오나, 내 경험은 어떻게 인정받나, 감정 상하지 않고 일하는 방법은.",
+    "sources": [
+      {
+        "t": "정순둘 외(2022) · 직장 내 세대갈등 질적 연구",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002924666"
+      },
+      {
+        "t": "장지현(2025) · 40~59세 386명 세대 포용성",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003384963"
+      },
+      {
+        "t": "배병룡·한은경 · 부서 내 갈등 원인",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001622898"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "199건에 직장생활심리 소재 없음(첫 직장 소재)",
+    "angle": "“내가 가르친 후배가 내 상사가 됐다” · 세대차이는 배경 차이, 회피 대신 접촉·포용이 답"
+  },
+  {
+    "id": "SD-20261202-B10",
+    "cat": "mind",
+    "catLabel": "심리 · 관계 패턴",
+    "pattern": "② 나이 탓 프레이밍",
+    "name": "나이 들수록 친구가 줄어드는 것",
+    "scene": "휴대폰 연락처를 넘기다가 문득 멈춘다. 지난 한 달 통화한 사람이 가족과 직장 동료뿐이다. 고등학교 단체방은 경조사 소식과 이모티콘만 오간다. “바빠서 그렇지” 하다가 주말에 전화할 사람이 없다는 걸 깨닫는다.",
+    "question": "나이 들수록 친구가 줄어드는 게 정상인가, 왜 줄어드나, 외로움이 건강에 어떤 영향을 주나, 끊긴 관계를 이으려면 어떻게 시작하나.",
+    "sources": [
+      {
+        "t": "이운영 · 친구관계가 고독에 미치는 영향",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001670180"
+      },
+      {
+        "t": "박선희·윤명숙 · 중년 8,119명 외로움과 사회적 관계",
+        "u": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003094216"
+      },
+      {
+        "t": "Park & Shin(2025) · 40~69세 관계망 분석",
+        "u": "https://doi.org/10.1177/02654075251411475"
+      }
+    ],
+    "dup": "중복 없음",
+    "dupWarn": false,
+    "dupNote": "10-06 친구 예절 글과 각도 다름",
+    "angle": "“주말에 전화할 사람이 없다는 걸 언제 알았나” · 사회적 고독은 형제보다 친구 영향이 큼"
+  }
+];
 
   var CANDIDATES = [
     {name:"안구건조증 관리", note:"AI 추천 소재 · 미발행 · 눈 건조·인공눈물 각도", prompt:"안구건조증 관리 제목방 진행해줘"},
@@ -726,6 +861,7 @@
           '<span class="tid">' + esc(t.id) + '</span>' +
           '<span class="cat ' + t.cat + '">' + esc(t.catLabel) + '</span>' +
           '<span class="duptag' + (t.dupWarn ? " warn" : "") + '">④ ' + esc(t.dup) + '</span>' +
+          '<span class="pat">' + esc(t.pattern || "") + '</span>' +
         '</div>' +
         '<h3>' + esc(t.name) + '</h3>' +
         '<p class="line"><b>① 장면</b>' + esc(t.scene) + '</p>' +
@@ -927,8 +1063,8 @@
           '<p>💡 소재방에서 카드의 <b>프롬프트 복사를</b> 누르면<br>여기에 선택한 소재가 나타나요.</p>' +
         '</div>' +
         '<p class="note-line" style="text-align:center">이렇게 채팅에 붙여넣으면 돼요</p>' +
-        '<textarea class="code" id="sample-code" rows="1" readonly aria-label="예시 프롬프트">SD-20261202-01 제목방 진행해줘</textarea>' +
-        '<div class="topic-foot" style="justify-content:center"><button class="copy-btn" type="button" data-copy="SD-20261202-01 제목방 진행해줘">📋 예시 복사</button></div>';
+        '<textarea class="code" id="sample-code" rows="1" readonly aria-label="예시 프롬프트">SD-20261202-B01 제목방 진행해줘</textarea>' +
+        '<div class="topic-foot" style="justify-content:center"><button class="copy-btn" type="button" data-copy="SD-20261202-B01 제목방 진행해줘">📋 예시 복사</button></div>';
     }
   }
 
