@@ -314,6 +314,29 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
   }
+
+/* Editorial title board (2026-12) */
+.eb-board{padding:16px;background:linear-gradient(145deg,#fffdf9,#fff5e9);border:1px solid #e9d7c5;border-radius:17px;margin-bottom:18px}
+.eb-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.eb-title{font-size:18px;font-weight:800;margin:0}
+.eb-help{font-size:12px;color:#7d6959;line-height:1.55;margin:7px 0 12px}
+.eb-stats{color:#77543c;font-size:13px;font-weight:700}
+.eb-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.eb-btn,.eb-filter{border:1px solid #d8c4af;background:#fff;border-radius:10px;padding:9px 11px;font:inherit;font-size:12.5px;color:#513b2c;cursor:pointer}
+.eb-btn.main{background:#6b4a37;color:#fff;border-color:#6b4a37}
+.eb-filter[aria-pressed="true"]{background:#e8d3ba;font-weight:800}
+.eb-list{display:grid;gap:9px;margin:12px 0}
+.eb-item{background:#fff;border:1px solid #e7dcd1;border-radius:12px;padding:12px}
+.eb-item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#846d5b}
+.eb-item-title{font-size:14px;line-height:1.65;margin:7px 0 9px;font-weight:600}
+.eb-state{border-radius:20px;padding:3px 7px;font-size:11px;background:#f3ece5;color:#795f4e}
+.eb-state.approved{background:#e2f1e9;color:#316b51}
+.eb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.eb-edit{display:none;margin-top:10px}
+.eb-edit.is-open{display:block}
+.eb-edit textarea{width:100%;min-height:85px;padding:10px;border:1px solid #d6c1ae;border-radius:9px;font:inherit;font-size:14px;resize:vertical}
+.eb-note{font-size:11.5px;line-height:1.6;color:#8a6b55;margin:12px 0 0}
+
 </style>
 </head>
 <body>
@@ -429,6 +452,26 @@
         <h2>✍️ 제목방</h2>
         <p>여우 편집장 · 네이버 홈피드 제목</p>
       </div>
+
+      
+      <section class="eb-board" id="editorial-board" aria-label="7일 콘텐츠 제목 관리판">
+        <div class="eb-top"><h3 class="eb-title">📌 7일 콘텐츠 제목 관리판</h3><span id="eb-count" class="eb-stats">확정 3 / 21</span></div>
+        <p class="eb-help">12월 17~23일, 하루 3개씩 총 21개. 목록은 여기에서 언제든 볼 수 있고, 제목 수정과 상태 변경도 가능해요.</p>
+        <div class="eb-tools" id="eb-filters">
+          <button class="eb-filter" data-eb-filter="전체" aria-pressed="true" type="button">전체</button>
+          <button class="eb-filter" data-eb-filter="검토" aria-pressed="false" type="button">검토 중</button>
+          <button class="eb-filter" data-eb-filter="확정" aria-pressed="false" type="button">확정</button>
+          <button class="eb-filter" data-eb-filter="발행" aria-pressed="false" type="button">발행 완료</button>
+        </div>
+        <div class="eb-list" id="eb-list" aria-live="polite"></div>
+        <div class="eb-tools">
+          <button class="eb-btn main" id="eb-copy" type="button">📋 전체 제목 복사</button>
+          <button class="eb-btn" id="eb-export" type="button">⬇ 백업 파일 저장</button>
+          <button class="eb-btn" id="eb-import" type="button">⬆ 백업 불러오기</button>
+          <input id="eb-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="eb-note">수정 내용은 이 브라우저에 자동 보관돼요. 다른 기기와 자동 동기화되지는 않으므로, 백업 파일을 저장해 두세요. 채팅에서 제목을 수정해도 사이트 목록이 자동으로 바뀌지는 않아요.</p>
+      </section>
 
       <div class="card" id="picked-card"></div>
 
@@ -1069,9 +1112,92 @@
     }
   }
 
+
+  /* 7-day editorial board: device-local edits, explicit backup/restore */
+  var EB_DEFAULT = [{"id":1,"date":"12/17","category":"건강","title":"아침 첫발부터 발뒤꿈치가 찌릿하다면? 족저근막염 신호일 수도","status":"검토"},{"id":2,"date":"12/17","category":"심리","title":"싫다고 했는데 왜 계속 물어볼까? 거절을 받아들이지 않는 사람 대처법","status":"확정"},{"id":3,"date":"12/17","category":"심리","title":"어제는 다정했는데 오늘은 차갑다고? 간헐적 강화로 보는 관계 심리","status":"검토"},{"id":4,"date":"12/18","category":"건강","title":"자다가 입이 바짝 말라 깬다면? 수면무호흡증과도 관련 있다는데","status":"확정"},{"id":5,"date":"12/18","category":"심리","title":"일은 내가 했는데 왜 네가 생색내? 직장 내 성과 가로채기 대처법 5가지","status":"확정"},{"id":6,"date":"12/18","category":"생활","title":"이번 달도 돈 좀 보내줘, 부모님 용돈 요구에 죄책감 없이 선 긋는 법","status":"검토"},{"id":7,"date":"12/19","category":"건강","title":"밥만 먹으면 트림이 계속 나온다면? 역류성 식도염과도 관련 있을까?","status":"검토"},{"id":8,"date":"12/19","category":"심리","title":"내 얘기는 안 듣고 자기 얘기만 해, 자기중심적인 사람 대처법 5가지","status":"검토"},{"id":9,"date":"12/19","category":"심리","title":"처음엔 세상 다정하더니? 러브밤빙과 진심 어린 애정의 차이","status":"검토"},{"id":10,"date":"12/20","category":"건강","title":"눈 밑이 자꾸 파르르 떨린다면? 마그네슘 부족만 생각하면 안 되는 이유","status":"검토"},{"id":11,"date":"12/20","category":"심리","title":"분명 네 잘못인데 왜 내가 사과하지? 가스라이팅과 책임 전가 구별법","status":"검토"},{"id":12,"date":"12/20","category":"건강","title":"누웠다 일어나면 세상이 빙글? 이석증일 때 확인할 증상","status":"검토"},{"id":13,"date":"12/21","category":"건강","title":"아침마다 목소리가 잠긴다면? 역류성 질환과도 관련 있을까?","status":"검토"},{"id":14,"date":"12/21","category":"심리","title":"싫은데도 자꾸 네, 알겠어요, 착한 아이 증후군에서 벗어나는 연습","status":"검토"},{"id":15,"date":"12/21","category":"심리","title":"칭찬 한마디에 하루 기분이 달라져, 인정욕구가 강할 때 필요한 것","status":"검토"},{"id":16,"date":"12/22","category":"건강","title":"추울 때 손끝이 하얗게 변한다면? 레이노 현상일 수도 있다는데","status":"검토"},{"id":17,"date":"12/22","category":"심리","title":"상처받으면서도 자꾸 이해해 주는 이유, 인지 부조화와 연애 심리","status":"검토"},{"id":18,"date":"12/22","category":"건강","title":"밤마다 손이 저려 잠에서 깬다면? 손목터널증후군과 구별할 증상","status":"검토"},{"id":19,"date":"12/23","category":"건강","title":"겨울마다 정강이가 하얗게 일어난다면? 피부건조증 관리에서 놓치는 것","status":"검토"},{"id":20,"date":"12/23","category":"심리","title":"이상한 걸 알면서도 좋은 사람이라 믿었어, 확증편향에서 벗어나는 법","status":"검토"},{"id":21,"date":"12/23","category":"심리","title":"걱정해서 물어보는 건데, 선 넘는 가족 질문에 대처하는 법 5가지","status":"검토"}];
+  var EB_KEY = "smartddok_editorial_titles_dec2026_v1";
+  var ebState = EB_DEFAULT.map(function(x){return Object.assign({},x);});
+  var ebFilter = "전체";
+  function ebLoad(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(EB_KEY));
+      if(Array.isArray(raw)){
+        ebState = EB_DEFAULT.map(function(x){
+          var found = raw.find(function(v){return v && v.id===x.id;});
+          return found && typeof found.title==="string" && found.title.trim() ?
+            {id:x.id,date:x.date,category:x.category,title:found.title.slice(0,350),status:["검토","확정","발행"].indexOf(found.status)>-1?found.status:x.status} : Object.assign({},x);
+        });
+      }
+    }catch(e){}
+  }
+  function ebSave(){try{localStorage.setItem(EB_KEY,JSON.stringify(ebState));}catch(e){}}
+  function ebElement(tag,cls,textValue){
+    var n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(textValue!==undefined)n.textContent=textValue;
+    return n;
+  }
+  function ebButton(label,fn,primary){
+    var b=ebElement("button","eb-btn"+(primary?" main":""),label);
+    b.type="button";b.addEventListener("click",fn);return b;
+  }
+  function ebRender(){
+    var root=$("#eb-list");if(!root)return;
+    root.replaceChildren();
+    $("#eb-count").textContent="확정 "+ebState.filter(function(x){return x.status==="확정";}).length+" / 21 · 발행 "+ebState.filter(function(x){return x.status==="발행";}).length;
+    document.querySelectorAll("[data-eb-filter]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-eb-filter")===ebFilter));});
+    ebState.filter(function(x){return ebFilter==="전체" || x.status===ebFilter;}).forEach(function(item){
+      var row=ebElement("article","eb-item");
+      var head=ebElement("div","eb-item-head");
+      head.appendChild(ebElement("span","",item.id+". "+item.date+" · "+item.category));
+      head.appendChild(ebElement("span","eb-state"+(item.status==="확정"?" approved":""),item.status==="검토"?"검토 중":item.status==="발행"?"발행 완료":"확정"));
+      row.appendChild(head);
+      row.appendChild(ebElement("div","eb-item-title",item.title));
+      var actions=ebElement("div","eb-actions");
+      var edit=ebElement("div","eb-edit");
+      var ta=ebElement("textarea");ta.value=item.title;ta.setAttribute("aria-label",item.id+"번 제목 수정");edit.appendChild(ta);
+      edit.appendChild(ebButton("수정 저장",function(){if(!ta.value.trim()){toast("제목을 입력해 주세요");return;}item.title=ta.value.trim().slice(0,350);ebSave();ebRender();toast("제목을 저장했어요");},true));
+      edit.appendChild(ebButton("취소",function(){edit.classList.remove("is-open");}));
+      actions.appendChild(ebButton("✎ 제목 수정",function(){edit.classList.toggle("is-open");}));
+      actions.appendChild(ebButton(item.status==="확정"?"검토로 변경":"✓ 확정",function(){item.status=item.status==="확정"?"검토":"확정";ebSave();ebRender();}));
+      actions.appendChild(ebButton(item.status==="발행"?"발행 취소":"발행 완료",function(){item.status=item.status==="발행"?"검토":"발행";ebSave();ebRender();}));
+      actions.appendChild(ebButton("복사",function(){writeClipboard(item.title).then(function(ok){toast(ok?"제목을 복사했어요":"복사를 확인해 주세요");});}));
+      row.appendChild(actions);row.appendChild(edit);root.appendChild(row);
+    });
+    if(!root.childNodes.length)root.appendChild(ebElement("p","eb-note","해당하는 제목이 없어요."));
+  }
+  function ebInit(){
+    ebLoad();
+    document.querySelectorAll("[data-eb-filter]").forEach(function(b){b.addEventListener("click",function(){ebFilter=b.getAttribute("data-eb-filter");ebRender();});});
+    $("#eb-copy").addEventListener("click",function(){
+      writeClipboard(ebState.map(function(x){return x.id+". ["+x.status+"] "+x.date+" "+x.title;}).join("\n")).then(function(ok){toast(ok?"21개 목록을 복사했어요":"복사를 확인해 주세요");});
+    });
+    $("#eb-export").addEventListener("click",function(){
+      var blob=new Blob([JSON.stringify({version:1,titles:ebState},null,2)],{type:"application/json"});
+      var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="스마트똑띠_제목관리판_21개.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    });
+    $("#eb-import").addEventListener("click",function(){$("#eb-file").click();});
+    $("#eb-file").addEventListener("change",function(ev){
+      var f=ev.target.files&&ev.target.files[0];if(!f)return;
+      if(f.size>300000){toast("백업 파일이 너무 커요");return;}
+      f.text().then(function(t){
+        var v=JSON.parse(t);
+        if(!v||!Array.isArray(v.titles))throw Error("invalid");
+        var byId=new Map(v.titles.map(function(x){return [x.id,x];}));
+        ebState=EB_DEFAULT.map(function(x){
+          var y=byId.get(x.id);if(!y||typeof y.title!=="string"||!y.title.trim())return Object.assign({},x);
+          return {id:x.id,date:x.date,category:x.category,title:y.title.slice(0,350),status:["검토","확정","발행"].includes(y.status)?y.status:x.status};
+        });ebSave();ebRender();toast("백업을 불러왔어요");
+      }).catch(function(){toast("올바른 제목 관리판 JSON 파일인지 확인해 주세요");});
+      ev.target.value="";
+    });
+    ebRender();
+  }
+
   /* init */
   renderTopics();
   renderPicked();
+  ebInit();
   showTab("map", { keepScroll: true });
 })();
 </script>
