@@ -1144,7 +1144,7 @@
       title:found&&typeof found.title==="string"&&found.title.trim()?found.title.trim().slice(0,350):base.title,
       status:found&&["검토","확정","발행"].indexOf(found.status)>-1?found.status:base.status,
       metrics:{
-        publishedAt:typeof m.publishedAt==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(m.publishedAt)?m.publishedAt:"",
+        publishedAt:typeof m.publishedAt==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(m.publishedAt)?m.publishedAt:"",
         h24:ebMetric(m.h24),h72:ebMetric(m.h72),d7:ebMetric(m.d7)
       }
     };
@@ -1233,7 +1233,7 @@
         var invalid=false;
         ["h24","h72","d7"].forEach(function(k){
           var val=inputs[k].value.trim();
-          if(val!==""&&(!/^(0|[1-9]\\d*)$/.test(val)||!Number.isSafeInteger(Number(val))))invalid=true;
+          if(val!==""&&(!/^(0|[1-9]\d*)$/.test(val)||!Number.isSafeInteger(Number(val))))invalid=true;
           else metric[k]=val===""?"":Number(val);
         });
         if(invalid){toast("조회수는 0 이상의 정수로 입력해 주세요");return;}
