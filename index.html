@@ -315,6 +315,20 @@
     *{transition:none !important}
   }
 
+/* Editorial performance tracking */
+.eb-performance{margin:10px 0 0;padding:12px;background:#fcf7ef;border:1px solid #ebdbc8;border-radius:10px}
+.eb-performance h4{font-size:13px;margin:0 0 9px;color:#6e4a31}
+.eb-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.eb-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#725c4b;font-weight:650}
+.eb-field input{width:100%;font:inherit;font-size:13px;color:#513b2c;padding:8px;background:#fff;border:1px solid #dcc9b6;border-radius:8px;min-height:37px}
+.eb-field input:focus{outline:2px solid #b88f6b;outline-offset:1px}
+.eb-view-metrics{font-size:12px;color:#6e604e;line-height:1.65;margin:7px 0}
+.eb-summary{padding:11px;background:#fff;border:1px solid #eadbc9;border-radius:12px;margin:9px 0;display:flex;gap:15px;flex-wrap:wrap}
+.eb-summary span{font-size:12px;color:#725b49}
+.eb-summary strong{display:block;font-size:19px;color:#4b3328}
+.eb-metric-note{font-size:11px;color:#8c7260;line-height:1.55;margin:7px 0 0}
+@media(min-width:650px){.eb-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* Editorial title board (2026-12) */
 .eb-board{padding:16px;background:linear-gradient(145deg,#fffdf9,#fff5e9);border:1px solid #e9d7c5;border-radius:17px;margin-bottom:18px}
 .eb-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -463,6 +477,7 @@
           <button class="eb-filter" data-eb-filter="확정" aria-pressed="false" type="button">확정</button>
           <button class="eb-filter" data-eb-filter="발행" aria-pressed="false" type="button">발행 완료</button>
         </div>
+        <div class="eb-summary" id="eb-summary" aria-live="polite"></div>
         <div class="eb-list" id="eb-list" aria-live="polite"></div>
         <div class="eb-tools">
           <button class="eb-btn main" id="eb-copy" type="button">📋 전체 제목 복사</button>
@@ -470,7 +485,7 @@
           <button class="eb-btn" id="eb-import" type="button">⬆ 백업 불러오기</button>
           <input id="eb-file" type="file" accept=".json,application/json" hidden>
         </div>
-        <p class="eb-note">수정 내용은 이 브라우저에 자동 보관돼요. 다른 기기와 자동 동기화되지는 않으므로, 백업 파일을 저장해 두세요. 채팅에서 제목을 수정해도 사이트 목록이 자동으로 바뀌지는 않아요.</p>
+        <p class="eb-note">제목과 성과 수치는 이 브라우저에 자동 보관돼요. 24시간·72시간·7일 수치는 각 시점의 누적 조회수를 입력해 주세요. 이전에 확인한 20~23시간 조회수는 24시간 수치로 간주하지 않아요. 다른 기기와 자동 동기화되지 않으므로 백업을 저장해 주세요. 채팅에서 결정한 변경도 자동 반영되지는 않아요.</p>
       </section>
 
       <div class="card" id="picked-card"></div>
@@ -1118,19 +1133,34 @@
   var EB_KEY = "smartddok_editorial_titles_dec2026_v1";
   var ebState = EB_DEFAULT.map(function(x){return Object.assign({},x);});
   var ebFilter = "전체";
-  function ebLoad(){
-    try {
-      var raw = JSON.parse(localStorage.getItem(EB_KEY));
-      if(Array.isArray(raw)){
-        ebState = EB_DEFAULT.map(function(x){
-          var found = raw.find(function(v){return v && v.id===x.id;});
-          return found && typeof found.title==="string" && found.title.trim() ?
-            {id:x.id,date:x.date,category:x.category,title:found.title.slice(0,350),status:["검토","확정","발행"].indexOf(found.status)>-1?found.status:x.status} : Object.assign({},x);
-        });
-      }
-    }catch(e){}
+  function ebMetric(value){
+    if(value===null||value===undefined||value==="")return "";
+    var n=Number(value);return Number.isSafeInteger(n)&&n>=0?n:"";
   }
-  function ebSave(){try{localStorage.setItem(EB_KEY,JSON.stringify(ebState));}catch(e){}}
+  function ebNormalize(base,found){
+    var m=found&&found.metrics&&typeof found.metrics==="object"?found.metrics:{};
+    return {
+      id:base.id,date:base.date,category:base.category,
+      title:found&&typeof found.title==="string"&&found.title.trim()?found.title.trim().slice(0,350):base.title,
+      status:found&&["검토","확정","발행"].indexOf(found.status)>-1?found.status:base.status,
+      metrics:{
+        publishedAt:typeof m.publishedAt==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(m.publishedAt)?m.publishedAt:"",
+        h24:ebMetric(m.h24),h72:ebMetric(m.h72),d7:ebMetric(m.d7)
+      }
+    };
+  }
+  function ebLoad(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(EB_KEY));
+      if(Array.isArray(raw)){
+        ebState=EB_DEFAULT.map(function(x){
+          var found=raw.find(function(v){return v&&v.id===x.id;});
+          return ebNormalize(x,found);
+        });
+      }else ebState=EB_DEFAULT.map(function(x){return ebNormalize(x,null);});
+    }catch(e){ebState=EB_DEFAULT.map(function(x){return ebNormalize(x,null);});}
+  }
+  function ebSave(){try{localStorage.setItem(EB_KEY,JSON.stringify(ebState));}catch(e){toast("브라우저 저장이 차단됐어요. 백업 파일로 보관해 주세요.");}}
   function ebElement(tag,cls,textValue){
     var n=document.createElement(tag);
     if(cls)n.className=cls;
@@ -1141,18 +1171,36 @@
     var b=ebElement("button","eb-btn"+(primary?" main":""),label);
     b.type="button";b.addEventListener("click",fn);return b;
   }
+  function ebMetricsText(item){
+    var m=item.metrics||{};
+    var parts=[];
+    if(m.publishedAt)parts.push("발행 "+m.publishedAt);
+    [["24시간",m.h24],["72시간",m.h72],["7일",m.d7]].forEach(function(pair){
+      if(pair[1]!==""&&pair[1]!==undefined)parts.push(pair[0]+" "+pair[1]+"회");
+    });
+    return parts.join(" · ");
+  }
   function ebRender(){
     var root=$("#eb-list");if(!root)return;
     root.replaceChildren();
-    $("#eb-count").textContent="확정 "+ebState.filter(function(x){return x.status==="확정";}).length+" / 21 · 발행 "+ebState.filter(function(x){return x.status==="발행";}).length;
+    var published=ebState.filter(function(x){return x.status==="발행";});
+    var summary=$("#eb-summary");summary.replaceChildren();
+    [
+      ["발행 완료",published.length+"편"],
+      ["24시간 기록",published.filter(function(x){return x.metrics&&x.metrics.h24!=="";}).length+"편"],
+      ["7일 기록",published.filter(function(x){return x.metrics&&x.metrics.d7!=="";}).length+"편"]
+    ].forEach(function(x){var el=ebElement("span");el.appendChild(ebElement("strong","",x[1]));el.appendChild(document.createTextNode(x[0]));summary.appendChild(el);});
+    $("#eb-count").textContent="확정 "+ebState.filter(function(x){return x.status==="확정";}).length+" / 21 · 발행 "+published.length;
     document.querySelectorAll("[data-eb-filter]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-eb-filter")===ebFilter));});
-    ebState.filter(function(x){return ebFilter==="전체" || x.status===ebFilter;}).forEach(function(item){
+    ebState.filter(function(x){return ebFilter==="전체"||x.status===ebFilter;}).forEach(function(item){
       var row=ebElement("article","eb-item");
       var head=ebElement("div","eb-item-head");
       head.appendChild(ebElement("span","",item.id+". "+item.date+" · "+item.category));
       head.appendChild(ebElement("span","eb-state"+(item.status==="확정"?" approved":""),item.status==="검토"?"검토 중":item.status==="발행"?"발행 완료":"확정"));
       row.appendChild(head);
       row.appendChild(ebElement("div","eb-item-title",item.title));
+      var info=ebMetricsText(item);
+      if(info)row.appendChild(ebElement("div","eb-view-metrics",info));
       var actions=ebElement("div","eb-actions");
       var edit=ebElement("div","eb-edit");
       var ta=ebElement("textarea");ta.value=item.title;ta.setAttribute("aria-label",item.id+"번 제목 수정");edit.appendChild(ta);
@@ -1161,8 +1209,41 @@
       actions.appendChild(ebButton("✎ 제목 수정",function(){edit.classList.toggle("is-open");}));
       actions.appendChild(ebButton(item.status==="확정"?"검토로 변경":"✓ 확정",function(){item.status=item.status==="확정"?"검토":"확정";ebSave();ebRender();}));
       actions.appendChild(ebButton(item.status==="발행"?"발행 취소":"발행 완료",function(){item.status=item.status==="발행"?"검토":"발행";ebSave();ebRender();}));
+      var perf=ebElement("div","eb-performance eb-edit");
+      perf.appendChild(ebElement("h4","","📊 발행 성과 기록"));
+      var fields=ebElement("div","eb-metrics");
+      var inputs={};
+      [
+        ["publishedAt","발행일","date"],
+        ["h24","24시간 누적 조회수","number"],
+        ["h72","72시간 누적 조회수","number"],
+        ["d7","7일 누적 조회수","number"]
+      ].forEach(function(field){
+        var label=ebElement("label","eb-field",field[1]);
+        var inp=document.createElement("input");inp.type=field[2];inp.value=item.metrics[field[0]]===undefined?"":item.metrics[field[0]];
+        inp.setAttribute("aria-label",item.id+"번 "+field[1]);
+        if(field[2]==="number"){inp.min="0";inp.step="1";inp.placeholder="미입력";}
+        else inp.max="2099-12-31";
+        label.appendChild(inp);fields.appendChild(label);inputs[field[0]]=inp;
+      });
+      perf.appendChild(fields);
+      perf.appendChild(ebElement("p","eb-metric-note","각 시점의 누적 조회수만 입력해 주세요. 지금 확인한 조회수를 지난 24시간 조회수로 소급 입력하지 마세요."));
+      perf.appendChild(ebButton("성과 저장",function(){
+        var metric={publishedAt:inputs.publishedAt.value,h24:"",h72:"",d7:""};
+        var invalid=false;
+        ["h24","h72","d7"].forEach(function(k){
+          var val=inputs[k].value.trim();
+          if(val!==""&&(!/^(0|[1-9]\\d*)$/.test(val)||!Number.isSafeInteger(Number(val))))invalid=true;
+          else metric[k]=val===""?"":Number(val);
+        });
+        if(invalid){toast("조회수는 0 이상의 정수로 입력해 주세요");return;}
+        item.metrics=metric;
+        if(item.status!=="발행"&&(metric.publishedAt||metric.h24!==""||metric.h72!==""||metric.d7!==""))item.status="발행";
+        ebSave();ebRender();toast("성과 기록을 저장했어요");
+      },true));
+      actions.appendChild(ebButton("📊 성과 입력",function(){perf.classList.toggle("is-open");}));
       actions.appendChild(ebButton("복사",function(){writeClipboard(item.title).then(function(ok){toast(ok?"제목을 복사했어요":"복사를 확인해 주세요");});}));
-      row.appendChild(actions);row.appendChild(edit);root.appendChild(row);
+      row.appendChild(actions);row.appendChild(edit);row.appendChild(perf);root.appendChild(row);
     });
     if(!root.childNodes.length)root.appendChild(ebElement("p","eb-note","해당하는 제목이 없어요."));
   }
@@ -1170,10 +1251,10 @@
     ebLoad();
     document.querySelectorAll("[data-eb-filter]").forEach(function(b){b.addEventListener("click",function(){ebFilter=b.getAttribute("data-eb-filter");ebRender();});});
     $("#eb-copy").addEventListener("click",function(){
-      writeClipboard(ebState.map(function(x){return x.id+". ["+x.status+"] "+x.date+" "+x.title;}).join("\n")).then(function(ok){toast(ok?"21개 목록을 복사했어요":"복사를 확인해 주세요");});
+      writeClipboard(ebState.map(function(x){return x.id+". ["+x.status+"] "+x.date+" "+x.title+(ebMetricsText(x)?" | "+ebMetricsText(x):"");}).join("\n")).then(function(ok){toast(ok?"21개 목록을 복사했어요":"복사를 확인해 주세요");});
     });
     $("#eb-export").addEventListener("click",function(){
-      var blob=new Blob([JSON.stringify({version:1,titles:ebState},null,2)],{type:"application/json"});
+      var blob=new Blob([JSON.stringify({version:2,titles:ebState},null,2)],{type:"application/json"});
       var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="스마트똑띠_제목관리판_21개.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
     });
     $("#eb-import").addEventListener("click",function(){$("#eb-file").click();});
@@ -1186,7 +1267,7 @@
         var byId=new Map(v.titles.map(function(x){return [x.id,x];}));
         ebState=EB_DEFAULT.map(function(x){
           var y=byId.get(x.id);if(!y||typeof y.title!=="string"||!y.title.trim())return Object.assign({},x);
-          return {id:x.id,date:x.date,category:x.category,title:y.title.slice(0,350),status:["검토","확정","발행"].includes(y.status)?y.status:x.status};
+          return ebNormalize(x,y);
         });ebSave();ebRender();toast("백업을 불러왔어요");
       }).catch(function(){toast("올바른 제목 관리판 JSON 파일인지 확인해 주세요");});
       ev.target.value="";
